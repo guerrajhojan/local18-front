@@ -1,0 +1,95 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+// =============================================
+// DESIGN TOKENS — Local18
+// Referencia completa: /DESIGN_SYSTEM.md
+// =============================================
+:root {
+  // COLORES
+  --color-primary: #17C3D4;
+  --color-primary-dark: #0FA8B8;
+  --color-primary-light: #E0F7FA;
+
+  --color-surface: #FFFFFF;
+  --color-panel: #6FBFCC;
+  --color-panel-dark: #4FA8B5;
+  --color-bg: #F5F7F8;
+
+  --color-text-heading: #111827;
+  --color-text-body: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-text-inverse: #FFFFFF;
+  --color-text-link: #17C3D4;
+
+  --color-error: #EF4444;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-border: #E5E7EB;
+  --color-border-focus: #17C3D4;
+
+  // TIPOGRAFÍA
+  --font-primary: 'Inter', sans-serif;
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 36px;
+  --text-3xl: 44px;
+
+  // ESPACIADO
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  // BORDER RADIUS
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  // SOMBRAS
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.14);
+  --shadow-teal: 0 4px 20px rgba(23, 195, 212, 0.35);
+}
+
+// =============================================
+// RESET & BASE
+// =============================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  color: var(--color-text-body);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

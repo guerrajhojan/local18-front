@@ -1,0 +1,518 @@
+// ================================================
+// LOGIN PAGE — STYLES
+// Usa los tokens del DESIGN_SYSTEM.md
+// ================================================
+
+// ---- LAYOUT PRINCIPAL ----
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding: var(--space-4);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+// ================================================
+// PANEL IZQUIERDO — FORMULARIO
+// ================================================
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10) var(--space-8);
+  box-shadow: var(--shadow-md);
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+// ---- Logo ----
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-full);
+    display: inline-block;
+  }
+
+  &__name {
+    font-family: var(--font-primary);
+    font-weight: var(--font-bold);
+    font-size: var(--text-md);
+    color: var(--color-text-heading);
+    letter-spacing: -0.3px;
+  }
+}
+
+// ---- Heading ----
+.auth-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  &__title {
+    font-family: var(--font-primary);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--color-text-heading);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  &__subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-text-body);
+    line-height: 1.6;
+  }
+}
+
+// ---- Formulario ----
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+// ---- Campo de formulario ----
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  &__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__icon {
+    position: absolute;
+    left: var(--space-4);
+    display: flex;
+    align-items: center;
+    color: var(--color-text-muted);
+    pointer-events: none;
+    transition: color 0.2s ease;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 14px var(--space-4) 14px 44px;
+    font-family: var(--font-primary);
+    font-size: var(--text-base);
+    color: var(--color-text-heading);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    &:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px rgba(23, 195, 212, 0.12);
+
+      // Icono activo cuando el input está en focus
+      ~.form-field__icon,
+      +.form-field__icon {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  // Icono activo cuando el input tiene foco (selector hermano inverso)
+  &__input:focus~&__icon {
+    color: var(--color-primary);
+  }
+
+  // Activar ícono con foco desde el wrapper
+  &__input-wrapper:focus-within &__icon {
+    color: var(--color-primary);
+  }
+
+  &__toggle {
+    position: absolute;
+    right: var(--space-4);
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    padding: 0;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__error {
+    font-size: var(--text-xs);
+    color: var(--color-error);
+    padding-left: var(--space-1);
+  }
+
+  // Estado de error
+  &--error &__input {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.10);
+  }
+}
+
+// ---- Olvidaste contraseña ----
+.auth-forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--space-1) * -1);
+
+  &__link {
+    font-size: var(--text-sm);
+    color: var(--color-text-link);
+    text-decoration: none;
+    font-weight: var(--font-medium);
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+}
+
+// ================================================
+// BOTONES
+// ================================================
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 14px var(--space-8);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  letter-spacing: 0.1px;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  // Botón primario
+  &--primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-primary-dark);
+      box-shadow: var(--shadow-teal);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+  }
+
+  // Botón outline (Google)
+  &--outline {
+    background-color: transparent;
+    color: var(--color-text-heading);
+    border: 1.5px solid var(--color-border);
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background-color: var(--color-primary-light);
+    }
+  }
+
+  // Estado de carga
+  &--loading {
+    pointer-events: none;
+  }
+
+  &__spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: var(--radius-full);
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ---- Divider ----
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  &__line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+
+  &__text {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-weight: var(--font-medium);
+  }
+}
+
+// ---- Footer link ----
+.auth-footer {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-body);
+
+  &__link {
+    color: var(--color-text-link);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+}
+
+// ---- Social Proof ----
+.auth-social-proof {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+
+  &__avatars {
+    display: flex;
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--color-surface);
+      background-color: var(--color-panel);
+      margin-left: -10px;
+
+      &:first-child {
+        margin-left: 0;
+      }
+
+      &--1 {
+        background: linear-gradient(135deg, #6FBFCC, #4FA8B5);
+      }
+
+      &--2 {
+        background: linear-gradient(135deg, #17C3D4, #0FA8B8);
+      }
+
+      &--3 {
+        background: linear-gradient(135deg, #9CA3AF, #6B7280);
+      }
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong {
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      color: var(--color-text-heading);
+    }
+
+    span {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+  }
+}
+
+// ================================================
+// PANEL DERECHO — HERO
+// ================================================
+.auth-hero-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, var(--color-panel) 0%, var(--color-panel-dark) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10);
+  overflow: hidden;
+  position: relative;
+
+  // Círculo decorativo de fondo
+  &::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    flex: 1;
+  }
+
+  &__title {
+    font-family: var(--font-primary);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-extrabold);
+    color: var(--color-text-inverse);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    max-width: 380px;
+  }
+
+  &__visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 380px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.20));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  // Card overlay inferior
+  &__overlay-card {
+    background: rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__overlay-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: var(--font-medium);
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background-color: #4ade80;
+      box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
+      animation: pulse 2s ease-in-out infinite;
+    }
+  }
+
+  &__overlay-text {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+  }
+}
+
+// Animaciones
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+// ================================================
+// RESPONSIVO
+// ================================================
+
+// Tablet (≤ 900px): ocultar panel hero, centrar formulario
+@media (max-width: 900px) {
+  .auth-layout {
+    padding: var(--space-4);
+  }
+
+  .auth-hero-panel {
+    display: none;
+  }
+
+  .auth-form-panel {
+    flex: 1;
+    padding: var(--space-8) var(--space-6);
+  }
+}
+
+// Mobile (≤ 480px): ajustar padding del formulario
+@media (max-width: 480px) {
+  .auth-form-panel {
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .auth-heading__title {
+    font-size: var(--text-lg);
+  }
+}
